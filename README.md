@@ -2,7 +2,7 @@
 
 # @windowkit/wayland
 
-low-level wayland client implementation in modern javascript, for Node 18.18+ and Bun.
+low-level wayland client implementation in modern javascript, for Node 20.19+ and Bun.
 
 This is a fork of [node-wayland-client](https://github.com/sdumetz/node-wayland-client) (`wayland-client` on npm) by Sebastien Dumetz, under the same Apache-2.0 license — see [NOTICE](NOTICE). It adds what a client that draws needs: [file descriptors in both directions](#file-descriptors), [synchronous requests](#synchronous-requests), and [callback requests that resolve with their payload](#callback-payloads). It is the protocol layer of [react-x11](https://github.com/sidorares/react-x11)'s Wayland backend, and changes that are not specific to this fork are offered upstream.
 
