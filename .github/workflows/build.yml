@@ -13,9 +13,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # mocha 12 needs Node ^20.19 || >=22.12. The package itself has no
-        # runtime dependencies and still declares >=18.18.
-        node-version: [20, 22, 24, 26]
+        # Node 20, past its end of life and still in `engines`, has the
+        # smoke job alone.
+        node-version: [22, 24, 26]
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
@@ -28,3 +28,19 @@ jobs:
         run: npm run build
       - name: test
         run: npm test
+
+  # The oldest Node `engines` admits, held to less than the tests: it builds,
+  # and the built package imports.
+  smoke:
+    name: smoke (20)
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: node -e "import('./dist/index.js').then((m) => { if (Object.keys(m).length === 0) process.exit(1); })"
