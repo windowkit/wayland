@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.2.0](https://github.com/windowkit/wayland/compare/v3.1.2...v3.2.0) (2026-12-27)
+
+
+### Features
+
+* require Node 20.19 ([#8](https://github.com/windowkit/wayland/issues/8)) ([2c1d0e9](https://github.com/windowkit/wayland/commit/2c1d0e9e5dde9c66f329c56180b1325c43941487))
+
 ## [3.1.2](https://github.com/windowkit/wayland/compare/v3.1.1...v3.1.2) (2026-09-14)
 
 
